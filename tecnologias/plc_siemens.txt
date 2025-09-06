@@ -1,0 +1,8 @@
+  Tecnología:
+      PLC Siemens Re3479
+  
+  Parametros:
+     -Mark speed = 100
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122

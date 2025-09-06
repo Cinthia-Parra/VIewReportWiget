@@ -1,0 +1,32 @@
+  Tecnología:
+      Marcadora Laser Re3479
+  
+  Parametros:
+     -Mark speed = 100
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122
+     -Mark speed = 100
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122
+     -Mark speed = 100
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122
+     -Mark speed = 100
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122
+     -Modulos = 3
+     -Pixelees = 122
+     -Mark speed = 100
+     -Power =23%
+     -Modulos = 3
+     -Pixelees = 122

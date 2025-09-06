@@ -1,0 +1,134 @@
+# 🖥️ DasnetApp – Visualizador de Reportes Industriales
+
+Aplicación de escritorio desarrollada en **Python (Tkinter)** que permite visualizar, analizar y guardar reportes de parámetros industriales desde archivos estructurados XML. Pensada para integrarse con estaciones como `INSIGNUM4000_GENIUS_CANFLIPSTATION1_095230`, incluye extracción de bloques DATAMATRIX, interfaz con scroll, botones por máquina y diseño visual corporativo.
+
+---
+
+## 🎯 Funcionalidades principales
+
+- Exploración automática de carpetas por máquina (`INSIGNUM4000_*`)
+- Extracción precisa de parámetros dentro de bloques `<DRAWOBJECT objecttype="DATAMATRIX">`
+- Formato limpio sin etiquetas: muestra solo el nombre del parámetro y su valor
+- Guardado de reportes como `.txt` para consulta o trazabilidad
+- Generación dinámica de botones para máquinas y reportes
+- Scroll en panel lateral y ventana de reporte
+- Apertura automática de otra aplicación industrial externa (`Simplex_Insignum.exe`)
+- Estilo visual personalizado con íconos e imágenes de DasNet
+
+---
+
+## 🖼️ Vista previa de la app
+
+<p align="center">
+  <img src="assets/image_init_default.png" width="300" alt="Ventana de inicio"/>
+</p>
+
+<p align="center">
+  <img src="assets/image_init_tech.png" width="300" alt="Visualización de parámetros extraídos"/>
+</p>
+
+<p align="center">
+  <img src="assets/image_reports.png" width="300" alt="Visualización de parámetros extraídos"/>
+</p>
+
+---
+
+## 📂 Estructura del proyecto
+
+```
+dasnet.app/
+│
+├── main.py                ← Código principal
+├── dasnet_config.py       ← Configuración centralizada
+├── README.md
+│
+├── assets/                ← Archivos estáticos
+│   ├── Dasnet_icon.ico
+│   ├── icono_ventana.png
+│   └── DasnetGroup_image.png
+│
+├── INSIGNUM4000_*/        ← Carpeta por cada máquina
+│   └── Parametersets/
+│       ├── RAYLASE_1_TIPO_001.PARAMETERSET
+│       └── RAYLASE_1_TIPO_002.PARAMETERSET
+```
+
+---
+
+## ⚙️ Configuración (desde `dasnet_config.py`)
+
+### 📌 Rutas
+
+| Variable              | Descripción                             |
+|----------------------|-----------------------------------------|
+| `BASE_DIR`           | Ruta base del proyecto (auto detectada) |
+| `MACHINES_BASE_DIR`  | `C:\ASYS\NewAsysXMLBase`                |
+| `ICON_PATH`          | Ícono de ventana (.ico)                 |
+| `WELCOME_IMG_PATH`   | Imagen principal                        |
+| `DASNET_IMG_PATH`    | Imagen secundaria (marca)               |
+
+---
+
+### 🎨 Paleta de colores
+
+El diseño visual respeta estos valores exactos definidos en el diccionario `COLORS`:
+
+| Clave (`COLORS`)       | Color HEX | Uso principal                             |
+|------------------------|-----------|-------------------------------------------|
+| `P_color_fondo`        | `#b0c5b0` | Fondo general                             |
+| `p_color_principal`    | `#2d6461` | Botones activos                           |
+| `p_color_secundario`   | `#def161` | Títulos / acentos                         |
+| `s_color_principal`    | `#1b3b3a` | Hover / énfasis                           |
+| `s_color_secundario`   | `#f9ffcf` | Contraste (hover, decorativos)            |
+| `text_dark`            | `black`   | Color de texto principal                  |
+
+---
+
+### 🔍 Expresiones Regulares
+
+| Uso                                 | Patrón de regex (`re.compile(...)`)                             |
+|-------------------------------------|------------------------------------------------------------------|
+| Carpetas de máquinas                | `r"INSIGNUM4000_.*"`                                             |
+| Archivos `.PARAMETERSET` válidos   | `r"RAYLASE_1_(.*?)_(\d+)\.PARAMETERSET"`                         |
+| Bloque `<DRAWOBJECT objecttype="DATAMATRIX">` | `r'<DRAWOBJECT objecttype="DATAMATRIX">(.*?)</DRAWOBJECT>'` |
+| Parámetros con valor                | `r'<(\w+)\s+value="([^"]+)"\s*/>'`                               |
+
+---
+
+## ✅ ¿Cómo funciona?
+
+1. **Carga inicial:**
+   - La aplicación escanea la carpeta `MACHINES_BASE_DIR` buscando subcarpetas como `INSIGNUM4000_*`.
+
+2. **Lectura de reportes:**
+   - Dentro de cada subcarpeta busca `/Parametersets/*.PARAMETERSET`.
+   - Extrae solo los datos dentro del bloque `<DRAWOBJECT objecttype="DATAMATRIX">`.
+   - Muestra los parámetros encontrados como nombre + valor, omitiendo etiquetas XML.
+
+3. **Guardar reporte:**
+   - Al presionar el botón `Guardar`, crea un archivo `.txt` con los parámetros limpios.
+
+4. **App externa:**
+   - Si se encuentra instalado, abre automáticamente `Simplex_Insignum.exe`.
+
+---
+
+## 🧪 Ejemplo de entrada/salida
+
+Archivo original `.PARAMETERSET`:
+
+```xml
+<DRAWOBJECT objecttype="DATAMATRIX">
+  <LASERPOWER value="45" />
+  <T1 value="20" />
+  <MARKSPEED value="400" />
+</DRAWOBJECT>
+```
+----
+## 🧑‍🎓 Autoría
+
+Desarrollado por [Cinthia Parra] como parte del proyecto interno de visualización industrial para **Dasnet Group México**.
+
+© 2025 DasNet Group México
+
+
